@@ -34,6 +34,10 @@ public class DashboardTest extends BaseTest {
 //        dashboard.printAllCharts();
         dashboard.openNotifications();
         dashboard.openHelp();
+        dashboard.closeHelp();
+        dashboard.openUserProfile();
+        dashboard.printUserEmail();
+       
        
     
 
