@@ -106,5 +106,49 @@ public class DashboardPage {
 
         System.out.println("Help Section opened successfully");
 	}
+    By closeHelpButton =By.xpath("//button[@aria-label='Close help panel']");
+    public void closeHelp() {
+    	
+    	 WaitUtils.waitForClickable(driver, closeHelpButton).click();
 
-}
+    	    System.out.println("Help panel closed successfully.");
+    }
+		
+    By userProfileButton = By.id("userInfoDropdownBtn");
+    public void openUserProfile() {
+
+        List<WebElement> profiles = driver.findElements(By.id("userInfoDropdownBtn"));
+
+        for (WebElement profile : profiles) {
+
+            if (profile.isDisplayed()) {
+
+                JavascriptExecutor js = (JavascriptExecutor) driver;
+                js.executeScript("arguments[0].click();", profile);
+
+                System.out.println("User Profile opened successfully.");
+
+                return;
+            }
+        }
+
+        throw new RuntimeException("Visible User Profile button not found.");
+    }
+    public void printUserEmail() {
+
+        List<WebElement> emails = driver.findElements(By.className("text-email"));
+
+        System.out.println("Total Email Elements Found: " + emails.size());
+
+        for (int i = 0; i < emails.size(); i++) {
+
+            WebElement email = emails.get(i);
+
+            System.out.println("Email " + i);
+            System.out.println("Displayed: " + email.isDisplayed());
+            System.out.println("Enabled: " + email.isEnabled());
+            System.out.println("Text: " + email.getText());
+        }
+    }
+ }//end of class
+
